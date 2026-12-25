@@ -413,6 +413,8 @@ jobs:
                 sed -i "s/find_isa(\${CPUINFO} \"bf16\" ARM_BF16_FOUND)/set(ARM_BF16_FOUND OFF)/" cmake/cpu_extension.cmake
                 # Also prevent env var override
                 sed -i "s/if (ENABLE_ARM_BF16)/if (FALSE)/" cmake/cpu_extension.cmake
+                # Match setup.py's extension list to the CMake targets disabled above.
+                sed -i "s/and torch.cpu.get_capabilities().get(\"bf16\", False)/and False/" setup.py
               fi
 
               # --- Build the wheel ---
